@@ -65,7 +65,7 @@ Useful endpoints:
 * `GET :8003/wallets` · `GET :8003/payments` · `GET :8004/notifications` · `GET :8004/stats`
 * SQL: `docker compose exec order-db psql -U order -d order_db` (same for `inventory-db`, `payment-db`); Mongo: `docker compose exec notification-db mongosh notification_db`
 
-The explanation for the defense (architecture decisions, trade-offs, likely questions) is in [`docs/DEFENSE.md`](docs/DEFENSE.md).
+Full documentation of what was built and why: [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md). Talking points and likely questions for the defense: [`docs/DEFENSE.md`](docs/DEFENSE.md).
 
 ## Seed data
 
