@@ -1,0 +1,183 @@
+name: kafka-eda-shop
+
+# ---- Kafka: 3 brokers, KRaft (Raft consensus, no ZooKeeper). Every broker is also a controller.
+x-kafka: &kafka
+  image: apache/kafka:3.8.0
+  healthcheck:
+    test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:29092 > /dev/null 2>&1"]
+    interval: 5s
+    timeout: 10s
+    retries: 30
+
+x-kafka-env: &kafka-env
+  KAFKA_PROCESS_ROLES: broker,controller
+  KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:9093,2@kafka-2:9093,3@kafka-3:9093
+  KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+  KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+  KAFKA_DEFAULT_REPLICATION_FACTOR: 3          # every partition has 3 copies
+  KAFKA_MIN_INSYNC_REPLICAS: 2                 # a write needs 2 in-sync copies (with acks=all)
+  KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+  KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+  KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+  KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+
+x-service-env: &service-env
+  KAFKA_BOOTSTRAP_SERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
+
+x-pg-health: &pg-health
+  interval: 3s
+  retries: 30
+
+services:
+  # ------------------------------------------------------------------ broker cluster
+  kafka-1:
+    <<: *kafka
+    ports: ["9092:9092"]
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 1
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093,EXTERNAL://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-1:29092,EXTERNAL://localhost:9092
+  kafka-2:
+    <<: *kafka
+    ports: ["9094:9094"]
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 2
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093,EXTERNAL://0.0.0.0:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-2:29092,EXTERNAL://localhost:9094
+  kafka-3:
+    <<: *kafka
+    ports: ["9095:9095"]
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 3
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093,EXTERNAL://0.0.0.0:9095
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-3:29092,EXTERNAL://localhost:9095
+
+  # creates the topics once all brokers are healthy, then exits
+  kafka-init:
+    image: apache/kafka:3.8.0
+    depends_on:
+      kafka-1: { condition: service_healthy }
+      kafka-2: { condition: service_healthy }
+      kafka-3: { condition: service_healthy }
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        B=kafka-1:29092,kafka-2:29092,kafka-3:29092
+        for t in orders inventory payments; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$B --create --if-not-exists \
+            --topic $$t --partitions 3 --replication-factor 3 --config min.insync.replicas=2
+        done
+        # dead-letter topic for poison messages
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$B --create --if-not-exists \
+          --topic dead-letters --partitions 1 --replication-factor 3 --config min.insync.replicas=2
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$B --describe
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    ports: ["8085:8080"]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: eda-shop
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
+    depends_on:
+      kafka-1: { condition: service_healthy }
+
+  # --------------------------------------------------------------- databases
+  # every service owns exactly one database; no service touches another's DB
+  order-db:                      # orders table is HASH-partitioned (see order-service)
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: order, POSTGRES_PASSWORD: order, POSTGRES_DB: order_db }
+    ports: ["5436:5432"]
+    volumes: [order-data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U order -d order_db"], <<: *pg-health }
+
+  inventory-db:                  # PRIMARY: takes all writes, streams WAL to the replica
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "wal_keep_size=256MB"]
+    environment: { POSTGRES_USER: inventory, POSTGRES_PASSWORD: inventory, POSTGRES_DB: inventory_db }
+    ports: ["5434:5432"]
+    volumes:
+      - inventory-data:/var/lib/postgresql/data
+      - ./infra/postgres/primary-init.sh:/docker-entrypoint-initdb.d/10-replication.sh:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U inventory -d inventory_db"], <<: *pg-health }
+
+  inventory-db-replica:          # hot standby: asynchronous streaming replication, read-only
+    image: postgres:16-alpine
+    user: postgres
+    entrypoint: ["/bin/sh", "/replica-entrypoint.sh"]
+    environment: { PRIMARY_HOST: inventory-db }
+    ports: ["5437:5432"]
+    volumes:
+      - inventory-replica-data:/var/lib/postgresql/data
+      - ./infra/postgres/replica-entrypoint.sh:/replica-entrypoint.sh:ro
+    depends_on:
+      inventory-db: { condition: service_healthy }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U inventory -d inventory_db"], <<: *pg-health }
+
+  payment-db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: payment, POSTGRES_PASSWORD: payment, POSTGRES_DB: payment_db }
+    ports: ["5435:5432"]
+    volumes: [payment-data:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U payment -d payment_db"], <<: *pg-health }
+
+  notification-db:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: [notification-data:/data/db]
+    healthcheck: { test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"], interval: 5s, retries: 20 }
+
+  # ---------------------------------------------------------------- services
+  order-service:
+    build: { context: ., dockerfile: services/order-service/Dockerfile }
+    ports: ["8001:8000"]
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql://order:order@order-db:5432/order_db
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+      order-db: { condition: service_healthy }
+
+  inventory-service:
+    build: { context: ., dockerfile: services/inventory-service/Dockerfile }
+    ports: ["8002:8000"]
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql://inventory:inventory@inventory-db:5432/inventory_db
+      DATABASE_REPLICA_URL: postgresql://inventory:inventory@inventory-db-replica:5432/inventory_db
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+      inventory-db: { condition: service_healthy }
+      inventory-db-replica: { condition: service_healthy }
+
+  payment-service:
+    build: { context: ., dockerfile: services/payment-service/Dockerfile }
+    ports: ["8003:8000"]
+    environment:
+      <<: *service-env
+      DATABASE_URL: postgresql://payment:payment@payment-db:5432/payment_db
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+      payment-db: { condition: service_healthy }
+
+  notification-service:
+    build: { context: ., dockerfile: services/notification-service/Dockerfile }
+    ports: ["8004:8000"]
+    environment:
+      <<: *service-env
+      MONGO_URL: mongodb://notification-db:27017
+    depends_on:
+      kafka-init: { condition: service_completed_successfully }
+      notification-db: { condition: service_healthy }
+
+volumes:
+  order-data:
+  inventory-data:
+  inventory-replica-data:
+  payment-data:
+  notification-data:

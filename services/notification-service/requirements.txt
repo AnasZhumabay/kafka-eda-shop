@@ -1,0 +1,5 @@
+fastapi==0.115.6
+uvicorn==0.32.1
+confluent-kafka==2.6.1
+pymongo==4.10.1
+fastavro==1.9.7
