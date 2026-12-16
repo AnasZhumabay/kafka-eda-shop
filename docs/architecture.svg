@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2140" height="1230" viewBox="0 0 2140 1230" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a1E7B34" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E7B34"/></marker>
+<marker id="s1E7B34" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#1E7B34"/></marker>
+<marker id="a5B3A9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B3A9E"/></marker>
+<marker id="s5B3A9E" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5B3A9E"/></marker>
+<marker id="aC0561C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C0561C"/></marker>
+<marker id="sC0561C" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#C0561C"/></marker>
+<marker id="a444444" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444444"/></marker>
+<marker id="s444444" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#444444"/></marker>
+<marker id="aB03A2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B03A2E"/></marker>
+<marker id="sB03A2E" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#B03A2E"/></marker>
+<marker id="a0B7285" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0B7285"/></marker>
+<marker id="s0B7285" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#0B7285"/></marker>
+</defs>
+<rect width="2140" height="1230" fill="white"/>
+<text x="1070.0" y="52" font-size="32" font-weight="bold" fill="#111" text-anchor="middle" >E-Shop Order Processing — Event-Driven Architecture with Apache Kafka</text>
+<text x="1070.0" y="84" font-size="16" font-weight="normal" fill="#555" text-anchor="middle" >4 microservices · database-per-service · Kafka cluster (3 brokers, RF=3) · transactional outbox · 6 Avro events · replicated + partitioned storage</text>
+<rect x="20" y="115" width="430" height="250" rx="8" fill="#FAFAFA" stroke="#999" stroke-width="1.5"/>
+<text x="40" y="143" font-size="16" font-weight="bold" fill="#222" text-anchor="start" >Legend</text>
+<path d="M40,170 H110" fill="none" stroke="#333" stroke-width="3"  marker-end="url(#a333)"  stroke-linejoin="round"/>
+<text x="125" y="175" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >publish event (via outbox relay)</text>
+<path d="M40,200 H110" fill="none" stroke="#333" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a333)"  stroke-linejoin="round"/>
+<text x="125" y="205" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >consume event (consumer group)</text>
+<path d="M45,230 H105" fill="none" stroke="#444444" stroke-width="3"  marker-end="url(#a444444)" marker-start="url(#s444444)" stroke-linejoin="round"/>
+<text x="125" y="235" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >service &lt;-&gt; its own database (SQL)</text>
+<path d="M40,260 H110" fill="none" stroke="#0B7285" stroke-width="3"  marker-end="url(#a0B7285)"  stroke-linejoin="round"/>
+<text x="125" y="265" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >WAL streaming replication (async)</text>
+<path d="M40,290 H110" fill="none" stroke="#0B7285" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a0B7285)"  stroke-linejoin="round"/>
+<text x="125" y="295" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >read-only queries (replica)</text>
+<text x="40" y="325" font-size="13" font-weight="normal" fill="#333" text-anchor="start" >Producers (3): Order, Inventory, Payment</text>
+<text x="40" y="343" font-size="13" font-weight="normal" fill="#333" text-anchor="start" >Consumers (4): Order, Inventory, Payment, Notification</text>
+<rect x="700" y="250" width="480" height="600" rx="20" fill="#FFF7E6" stroke="#231F20" stroke-width="3.5"/>
+<text x="940.0" y="288" font-size="26" font-weight="bold" fill="#111" text-anchor="middle" >Apache Kafka cluster</text>
+<text x="940.0" y="312" font-size="13" font-weight="normal" fill="#555" text-anchor="middle" >KRaft (Raft consensus) · replication factor 3 · min.insync.replicas=2</text>
+<rect x="740" y="328" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#231F20" stroke-width="2"/>
+<text x="800" y="355" font-size="14" font-weight="bold" fill="#222" text-anchor="middle" >broker 1</text>
+<rect x="880" y="328" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#231F20" stroke-width="2"/>
+<text x="940" y="355" font-size="14" font-weight="bold" fill="#222" text-anchor="middle" >broker 2</text>
+<rect x="1020" y="328" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#231F20" stroke-width="2"/>
+<text x="1080" y="355" font-size="14" font-weight="bold" fill="#222" text-anchor="middle" >broker 3</text>
+<rect x="740" y="395" width="400" height="90" rx="8" fill="#D9F2DF" stroke="#1E7B34" stroke-width="2.5"/>
+<text x="940" y="425" font-size="19" font-weight="bold" fill="#1E7B34" text-anchor="middle" >topic: orders</text>
+<text x="940" y="447" font-size="12" font-weight="normal" fill="#333" text-anchor="middle" >OrderCreated</text>
+<text x="940" y="467" font-size="11" font-weight="normal" fill="#666" text-anchor="middle" >3 partitions x 3 replicas · key = order_id · Avro</text>
+<rect x="740" y="505" width="400" height="90" rx="8" fill="#E5DDF7" stroke="#5B3A9E" stroke-width="2.5"/>
+<text x="940" y="535" font-size="19" font-weight="bold" fill="#5B3A9E" text-anchor="middle" >topic: inventory</text>
+<text x="940" y="557" font-size="12" font-weight="normal" fill="#333" text-anchor="middle" >StockReserved · StockRejected · StockReleased</text>
+<text x="940" y="577" font-size="11" font-weight="normal" fill="#666" text-anchor="middle" >3 partitions x 3 replicas · key = order_id · Avro</text>
+<rect x="740" y="615" width="400" height="90" rx="8" fill="#FCE3D5" stroke="#C0561C" stroke-width="2.5"/>
+<text x="940" y="645" font-size="19" font-weight="bold" fill="#C0561C" text-anchor="middle" >topic: payments</text>
+<text x="940" y="667" font-size="12" font-weight="normal" fill="#333" text-anchor="middle" >PaymentCompleted · PaymentFailed</text>
+<text x="940" y="687" font-size="11" font-weight="normal" fill="#666" text-anchor="middle" >3 partitions x 3 replicas · key = order_id · Avro</text>
+<rect x="740" y="725" width="400" height="80" rx="8" fill="#F3E3E1" stroke="#B03A2E" stroke-width="2.5"/>
+<text x="940" y="753" font-size="17" font-weight="bold" fill="#B03A2E" text-anchor="middle" >topic: dead-letters</text>
+<text x="940" y="775" font-size="12" font-weight="normal" fill="#333" text-anchor="middle" >poison messages after 3 failed attempts</text>
+<text x="940" y="793" font-size="11" font-weight="normal" fill="#666" text-anchor="middle" >(every consumer writes here, error kept in headers)</text>
+<rect x="260" y="400" width="300" height="320" rx="16" fill="#E8F1FC" stroke="#1F5FAD" stroke-width="2.5"/>
+<text x="410.0" y="434" font-size="22" font-weight="bold" fill="#10305A" text-anchor="middle" >Order Service</text>
+<text x="410.0" y="458" font-size="13" font-weight="normal" fill="#555" text-anchor="middle" >Python · FastAPI · port 8001</text>
+<text x="278" y="488" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• REST API: POST /orders</text>
+<text x="278" y="507" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Owns the order lifecycle:</text>
+<text x="278" y="526" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >   PENDING → STOCK_RESERVED</text>
+<text x="278" y="545" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >   → CONFIRMED / CANCELLED</text>
+<text x="278" y="564" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Idempotency-Key for retries</text>
+<text x="278" y="583" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Outbox relay publishes events</text>
+<text x="402.0" y="702" font-size="14" font-weight="bold" fill="#1E7B34" text-anchor="end" >PRODUCER</text>
+<text x="410.0" y="702" font-size="14" font-weight="bold" fill="#222" text-anchor="middle" >+</text>
+<text x="418.0" y="702" font-size="14" font-weight="bold" fill="#B03A2E" text-anchor="start" >CONSUMER</text>
+<rect x="1560" y="175" width="320" height="270" rx="16" fill="#E8F1FC" stroke="#1F5FAD" stroke-width="2.5"/>
+<text x="1720.0" y="209" font-size="22" font-weight="bold" fill="#10305A" text-anchor="middle" >Inventory Service</text>
+<text x="1720.0" y="233" font-size="13" font-weight="normal" fill="#555" text-anchor="middle" >Python · FastAPI · port 8002</text>
+<text x="1578" y="263" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Product catalog &amp; stock</text>
+<text x="1578" y="282" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Reserves stock (row lock)</text>
+<text x="1578" y="301" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Releases stock if payment</text>
+<text x="1578" y="320" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >   fails (compensation)</text>
+<text x="1578" y="339" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Reads served by the replica</text>
+<text x="1712.0" y="427" font-size="14" font-weight="bold" fill="#1E7B34" text-anchor="end" >PRODUCER</text>
+<text x="1720.0" y="427" font-size="14" font-weight="bold" fill="#222" text-anchor="middle" >+</text>
+<text x="1728.0" y="427" font-size="14" font-weight="bold" fill="#B03A2E" text-anchor="start" >CONSUMER</text>
+<rect x="1560" y="760" width="320" height="240" rx="16" fill="#E8F1FC" stroke="#1F5FAD" stroke-width="2.5"/>
+<text x="1720.0" y="794" font-size="22" font-weight="bold" fill="#10305A" text-anchor="middle" >Payment Service</text>
+<text x="1720.0" y="818" font-size="13" font-weight="normal" fill="#555" text-anchor="middle" >Python · FastAPI · port 8003</text>
+<text x="1578" y="848" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Customer wallets</text>
+<text x="1578" y="867" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Charges the customer after</text>
+<text x="1578" y="886" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >   stock is reserved</text>
+<text x="1578" y="905" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Debit + event = 1 transaction</text>
+<text x="1712.0" y="982" font-size="14" font-weight="bold" fill="#1E7B34" text-anchor="end" >PRODUCER</text>
+<text x="1720.0" y="982" font-size="14" font-weight="bold" fill="#222" text-anchor="middle" >+</text>
+<text x="1728.0" y="982" font-size="14" font-weight="bold" fill="#B03A2E" text-anchor="start" >CONSUMER</text>
+<rect x="780" y="1010" width="320" height="190" rx="16" fill="#E8F1FC" stroke="#1F5FAD" stroke-width="2.5"/>
+<text x="940.0" y="1044" font-size="22" font-weight="bold" fill="#10305A" text-anchor="middle" >Notification Service</text>
+<text x="940.0" y="1068" font-size="13" font-weight="normal" fill="#555" text-anchor="middle" >Python · FastAPI · port 8004</text>
+<text x="798" y="1098" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• E-mail / SMS notification</text>
+<text x="798" y="1117" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >   for every order event</text>
+<text x="798" y="1136" font-size="14" font-weight="normal" fill="#222" text-anchor="start" >• Mongo aggregation /stats</text>
+<text x="940.0" y="1182" font-size="14" font-weight="bold" fill="#B03A2E" text-anchor="middle" >CONSUMER</text>
+<rect x="20" y="515" width="180" height="90" rx="14" fill="#F2F2F2" stroke="#555" stroke-width="2"/>
+<text x="110" y="552" font-size="20" font-weight="bold" fill="#222" text-anchor="middle" >Client</text>
+<text x="110" y="578" font-size="12" font-weight="normal" fill="#555" text-anchor="middle" >browser · Swagger · curl</text>
+<path d="M200,560 H256" fill="none" stroke="#444444" stroke-width="3"  marker-end="url(#a444444)"  stroke-linejoin="round"/>
+<text x="228" y="548" font-size="12" font-weight="bold" fill="#555" text-anchor="middle" >HTTP</text>
+<path d="M295.0,804 L295.0,926 A115.0,14 0 0 0 525.0,926 L525.0,804" fill="#EDEDED" stroke="#444444" stroke-width="2"/>
+<ellipse cx="410" cy="804" rx="115.0" ry="14" fill="#EDEDED" stroke="#444444" stroke-width="2"/>
+<text x="410" y="840" font-size="16" font-weight="bold" fill="#222" text-anchor="middle" >order_db</text>
+<text x="410" y="860" font-size="13" font-weight="normal" fill="#333" text-anchor="middle" >PostgreSQL · :5436</text>
+<text x="410" y="880" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >orders: HASH-partitioned</text>
+<text x="410" y="894" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >p0 · p1 · p2 · p3</text>
+<text x="410" y="908" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >outbox · processed_events</text>
+<path d="M410,724 V786" fill="none" stroke="#444444" stroke-width="3"  marker-end="url(#a444444)" marker-start="url(#s444444)" stroke-linejoin="round"/>
+<path d="M1935.0,214 L1935.0,336 A95.0,14 0 0 0 2125.0,336 L2125.0,214" fill="#EDEDED" stroke="#444444" stroke-width="2"/>
+<ellipse cx="2030" cy="214" rx="95.0" ry="14" fill="#EDEDED" stroke="#444444" stroke-width="2"/>
+<text x="2030" y="250" font-size="16" font-weight="bold" fill="#222" text-anchor="middle" >inventory_db</text>
+<text x="2030" y="270" font-size="13" font-weight="normal" fill="#333" text-anchor="middle" >PostgreSQL PRIMARY :5434</text>
+<text x="2030" y="290" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >products, reservations</text>
+<text x="2030" y="304" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >outbox · processed_events</text>
+<text x="2030" y="318" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >takes all writes</text>
+<path d="M1884,290 H1931" fill="none" stroke="#444444" stroke-width="3"  marker-end="url(#a444444)" marker-start="url(#s444444)" stroke-linejoin="round"/>
+<path d="M1935.0,434 L1935.0,531 A95.0,14 0 0 0 2125.0,531 L2125.0,434" fill="#DDF1F4" stroke="#444444" stroke-width="2"/>
+<ellipse cx="2030" cy="434" rx="95.0" ry="14" fill="#DDF1F4" stroke="#444444" stroke-width="2"/>
+<text x="2030" y="470" font-size="16" font-weight="bold" fill="#222" text-anchor="middle" >inventory_db replica</text>
+<text x="2030" y="490" font-size="13" font-weight="normal" fill="#333" text-anchor="middle" >PostgreSQL STANDBY :5437</text>
+<text x="2030" y="510" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >hot standby, read-only</text>
+<text x="2030" y="524" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >async WAL streaming</text>
+<path d="M2030,356 V418" fill="none" stroke="#0B7285" stroke-width="3"  marker-end="url(#a0B7285)"  stroke-linejoin="round"/>
+<text x="2042" y="392" font-size="12" font-weight="bold" fill="#0B7285" text-anchor="start" >WAL</text>
+<path d="M1884,410 H1931" fill="none" stroke="#0B7285" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a0B7285)"  stroke-linejoin="round"/>
+<path d="M1935.0,834 L1935.0,931 A95.0,14 0 0 0 2125.0,931 L2125.0,834" fill="#EDEDED" stroke="#444444" stroke-width="2"/>
+<ellipse cx="2030" cy="834" rx="95.0" ry="14" fill="#EDEDED" stroke="#444444" stroke-width="2"/>
+<text x="2030" y="870" font-size="16" font-weight="bold" fill="#222" text-anchor="middle" >payment_db</text>
+<text x="2030" y="890" font-size="13" font-weight="normal" fill="#333" text-anchor="middle" >PostgreSQL · :5435</text>
+<text x="2030" y="910" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >wallets, payments</text>
+<text x="2030" y="924" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >outbox · processed_events</text>
+<path d="M1884,880 H1931" fill="none" stroke="#444444" stroke-width="3"  marker-end="url(#a444444)" marker-start="url(#s444444)" stroke-linejoin="round"/>
+<path d="M1170.0,1054 L1170.0,1146 A100.0,14 0 0 0 1370.0,1146 L1370.0,1054" fill="#E3F2E1" stroke="#444444" stroke-width="2"/>
+<ellipse cx="1270" cy="1054" rx="100.0" ry="14" fill="#E3F2E1" stroke="#444444" stroke-width="2"/>
+<text x="1270" y="1090" font-size="16" font-weight="bold" fill="#222" text-anchor="middle" >notification_db</text>
+<text x="1270" y="1110" font-size="13" font-weight="normal" fill="#333" text-anchor="middle" >MongoDB · :27017</text>
+<text x="1270" y="1130" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >notifications</text>
+<text x="1270" y="1144" font-size="11" font-weight="normal" fill="#555" text-anchor="middle" >unique index event_id</text>
+<path d="M1104,1100 H1168" fill="none" stroke="#444444" stroke-width="3"  marker-end="url(#a444444)" marker-start="url(#s444444)" stroke-linejoin="round"/>
+<path d="M560,440 H736" fill="none" stroke="#1E7B34" stroke-width="3"  marker-end="url(#a1E7B34)"  stroke-linejoin="round"/>
+<rect x="569" y="408" width="99.36000000000001" height="38" rx="4" fill="white" opacity="0.92"/>
+<text x="575" y="423" font-size="13" font-weight="bold" fill="#1E7B34" text-anchor="start" >① publish</text>
+<text x="575" y="440" font-size="13" font-weight="normal" fill="#1E7B34" text-anchor="start" >OrderCreated</text>
+<path d="M740,550 H564" fill="none" stroke="#5B3A9E" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a5B3A9E)"  stroke-linejoin="round"/>
+<rect x="569" y="486" width="99.36000000000001" height="52" rx="4" fill="white" opacity="0.92"/>
+<text x="575" y="500" font-size="12" font-weight="bold" fill="#5B3A9E" text-anchor="start" >⑥ consume</text>
+<text x="575" y="516" font-size="12" font-weight="normal" fill="#5B3A9E" text-anchor="start" >StockReserved</text>
+<text x="575" y="532" font-size="12" font-weight="normal" fill="#5B3A9E" text-anchor="start" >StockRejected</text>
+<path d="M740,660 H564" fill="none" stroke="#C0561C" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#aC0561C)"  stroke-linejoin="round"/>
+<rect x="569" y="596" width="119.52000000000001" height="52" rx="4" fill="white" opacity="0.92"/>
+<text x="575" y="610" font-size="12" font-weight="bold" fill="#C0561C" text-anchor="start" >⑥ consume</text>
+<text x="575" y="626" font-size="12" font-weight="normal" fill="#C0561C" text-anchor="start" >PaymentCompleted</text>
+<text x="575" y="642" font-size="12" font-weight="normal" fill="#C0561C" text-anchor="start" >PaymentFailed</text>
+<path d="M1140,440 H1230 V205 H1556" fill="none" stroke="#1E7B34" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a1E7B34)"  stroke-linejoin="round"/>
+<rect x="1239" y="179" width="192.32000000000002" height="22" rx="4" fill="white" opacity="0.92"/>
+<text x="1245" y="195" font-size="14" font-weight="bold" fill="#1E7B34" text-anchor="start" >② consume: OrderCreated</text>
+<path d="M1560,330 H1320 V550 H1144" fill="none" stroke="#5B3A9E" stroke-width="3"  marker-end="url(#a5B3A9E)"  stroke-linejoin="round"/>
+<rect x="1329" y="230" width="106.64000000000001" height="72" rx="4" fill="white" opacity="0.92"/>
+<text x="1335" y="245" font-size="13" font-weight="bold" fill="#5B3A9E" text-anchor="start" >③ publish:</text>
+<text x="1335" y="262" font-size="13" font-weight="normal" fill="#5B3A9E" text-anchor="start" >StockReserved</text>
+<text x="1335" y="279" font-size="13" font-weight="normal" fill="#5B3A9E" text-anchor="start" >StockRejected</text>
+<text x="1335" y="296" font-size="13" font-weight="normal" fill="#5B3A9E" text-anchor="start" >StockReleased</text>
+<path d="M1140,640 H1410 V420 H1556" fill="none" stroke="#C0561C" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#aC0561C)"  stroke-linejoin="round"/>
+<rect x="1419" y="470" width="274.08000000000004" height="38" rx="4" fill="white" opacity="0.92"/>
+<text x="1425" y="485" font-size="13" font-weight="bold" fill="#C0561C" text-anchor="start" >⑥ consume: PaymentCompleted / Failed</text>
+<text x="1425" y="502" font-size="13" font-weight="normal" fill="#C0561C" text-anchor="start" >→ commit or release reserved stock</text>
+<path d="M1140,575 H1230 V810 H1556" fill="none" stroke="#5B3A9E" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a5B3A9E)"  stroke-linejoin="round"/>
+<rect x="1329" y="782" width="200.16000000000003" height="22" rx="4" fill="white" opacity="0.92"/>
+<text x="1335" y="798" font-size="14" font-weight="bold" fill="#5B3A9E" text-anchor="start" >④ consume: StockReserved</text>
+<path d="M1560,930 H1320 V685 H1144" fill="none" stroke="#C0561C" stroke-width="3"  marker-end="url(#aC0561C)"  stroke-linejoin="round"/>
+<rect x="1329" y="940" width="128.48000000000002" height="55" rx="4" fill="white" opacity="0.92"/>
+<text x="1335" y="955" font-size="13" font-weight="bold" fill="#C0561C" text-anchor="start" >⑤ publish:</text>
+<text x="1335" y="972" font-size="13" font-weight="normal" fill="#C0561C" text-anchor="start" >PaymentCompleted</text>
+<text x="1335" y="989" font-size="13" font-weight="normal" fill="#C0561C" text-anchor="start" >PaymentFailed</text>
+<path d="M870,850 V1006" fill="none" stroke="#1E7B34" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a1E7B34)"  stroke-linejoin="round"/>
+<path d="M940,850 V1006" fill="none" stroke="#5B3A9E" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#a5B3A9E)"  stroke-linejoin="round"/>
+<path d="M1010,850 V1006" fill="none" stroke="#C0561C" stroke-width="3" stroke-dasharray="10,7" marker-end="url(#aC0561C)"  stroke-linejoin="round"/>
+<rect x="1024" y="885" width="244.96000000000004" height="38" rx="4" fill="white" opacity="0.92"/>
+<text x="1030" y="900" font-size="13" font-weight="bold" fill="#333" text-anchor="start" >consume ALL events</text>
+<text x="1030" y="917" font-size="13" font-weight="normal" fill="#333" text-anchor="start" >from orders, inventory, payments</text>
+<rect x="20" y="960" width="700" height="250" rx="8" fill="#FBFBFB" stroke="#BBB" stroke-width="1.5"/>
+<text x="40" y="988" font-size="13" font-weight="bold" fill="#222" text-anchor="start" >Event flow (choreography saga)</text>
+<text x="40" y="1012" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >① Order Service saves order (PENDING) + outbox row in ONE transaction</text>
+<text x="40" y="1036" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >② Inventory reserves stock → ③ publishes StockReserved (or StockRejected)</text>
+<text x="40" y="1060" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >④ Payment charges the wallet → ⑤ publishes PaymentCompleted / PaymentFailed</text>
+<text x="40" y="1084" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >⑥ Order Service sets status CONFIRMED / CANCELLED</text>
+<text x="40" y="1108" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >⑥ Compensation: PaymentFailed → Inventory releases stock (StockReleased)</text>
+<text x="40" y="1132" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >Every service publishes through its outbox table (atomic with its DB change);</text>
+<text x="40" y="1156" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >every consumer is idempotent (processed_events / unique event_id) and commits</text>
+<text x="40" y="1180" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >its Kafka offset only after the DB transaction succeeded.</text>
+<rect x="1560" y="1030" width="560" height="175" rx="8" fill="#FBFBFB" stroke="#BBB" stroke-width="1.5"/>
+<text x="1580" y="1058" font-size="13" font-weight="bold" fill="#222" text-anchor="start" >Reliability &amp; distributed-systems mechanisms</text>
+<text x="1580" y="1080" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >• Kafka: RF=3, min ISR=2, acks=all, idempotent producer</text>
+<text x="1580" y="1102" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >• 1 broker down → leaders move, nothing stops; Raft needs 2 of 3</text>
+<text x="1580" y="1124" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >• Kafka down → orders still accepted, outbox buffers events</text>
+<text x="1580" y="1146" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >• DB / service down → consumer retries the same offset</text>
+<text x="1580" y="1168" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >• Poison message → dead-letters topic, pipeline continues</text>
+<text x="1580" y="1190" font-size="13" font-weight="normal" fill="#222" text-anchor="start" >• Replica reads are eventually consistent (?consistent=true → primary)</text>
+</svg>
