@@ -80,6 +80,7 @@ services/<name>-service/    main.py (REST API, business logic), Dockerfile, requ
 shared/                     events.py (Avro schemas), outbox.py (transactional outbox), consumer.py (retry + DLQ)
 infra/postgres/             replication setup for the inventory primary and replica
 scripts/                    chaos.sh (failure scenarios), loadtest.py (concurrency test)
-docs/                       architecture.jpg/.svg (+ make_diagram.py), DEFENSE.md
+db/                         database schemas (SQL dumps, MongoDB collection and indexes)
+docs/                       architecture.jpg/.svg (+ make_diagram.py), DEFENSE.md, screenshots/
 demo.sh                     basic demo
 ```

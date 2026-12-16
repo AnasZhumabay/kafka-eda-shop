@@ -1,0 +1,2 @@
+-- Schema of  (PostgreSQL 16), dumped from the running database with pg_dump -s.
+-- The services create it themselves on startup (see SCHEMA in services/*/main.py).
